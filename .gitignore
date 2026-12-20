@@ -1,4 +1,5 @@
 # Unity
+.utmp/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -6,7 +7,13 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+*.log
+
+# Memory Profiler generated files
 /[Mm]emoryCaptures/
+/[Mm]emory[Cc]aptures/
+
+# Recordings
 /[Rr]ecordings/
 
 # Plastic / IDE
@@ -15,11 +22,14 @@
 .gradle/
 .consulo/
 ExportedObj/
+*.DotSettings.user
+/[Aa]ssets/Plugins/Editor/JetBrains*
 
 # Generated project files
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -31,9 +41,29 @@ ExportedObj/
 *.mdb
 *.opendb
 *.VC.db
+.vsconfig
 *.pidb.meta
 *.pdb.meta
 *.mdb.meta
+
+# Unity generated files
+sysinfo.txt
+.dirstamp
+mono_crash.*
+tmpinst-dir.stamp
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Builds
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+*.apk
+*.aab
+*.obb
+*.unitypackage
+*.unitypackage.meta
+*.app
 
 # OS / secrets
 .DS_Store
