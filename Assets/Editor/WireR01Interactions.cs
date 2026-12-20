@@ -98,6 +98,9 @@ static class WireR01Interactions
         Wire("门_D1", typeof(DormantDoor), false);
         Wire("A9_可推储物箱", typeof(PushableCrate), false);
         Wire("T2_推箱落点", typeof(CrateSocket), false);
+        Wire("木板1", typeof(ToppleBoard), false);
+        Wire("木板2", typeof(ToppleBoard), false);
+        RemovePlacedBoard();
         var lintel = GameObject.Find("墙_D1_休眠舱门→R02");
         if (lintel != null)
         {
@@ -124,12 +127,28 @@ static class WireR01Interactions
             && GameObject.Find("门_D1")?.GetComponent<DormantDoor>() != null
             && GameObject.Find("A9_可推储物箱")?.GetComponent<PushableCrate>() != null
             && GameObject.Find("T2_推箱落点")?.GetComponent<CrateSocket>() != null
+            && GameObject.Find("木板1")?.GetComponent<ToppleBoard>() != null
+            && GameObject.Find("木板2")?.GetComponent<ToppleBoard>() != null
+            && GameObject.Find("A13_木板") == null
             && GameObject.Find("R01_休眠舱")?.GetComponent<TutorialAtmosphere>() != null
             && GameObject.Find("R01Guidance")?.GetComponent<R01Objectives>() != null
             && GameObject.Find("R01Guidance")?.GetComponent<ObjectivePromptUI>() != null
             && GameObject.Find("R01Guidance")?.GetComponent<ObjectiveMarker>() != null
             && GameObject.Find("R01Guidance")?.GetComponent<CrouchPassageHintUI>() != null
-            && GameObject.Find("T1_蹲伏教学")?.GetComponent<CrouchPassageHint>() != null;
+            && GameObject.Find("T1_蹲伏教学")?.GetComponent<CrouchPassageHint>() != null
+            && GameObject.Find("杂物_挡手电") != null
+            && GameObject.Find("T2_推箱落点")?.GetComponent<PressurePlate>() != null
+            && GameObject.Find("R01Guidance")?.GetComponent<OpeningBeat>() != null;
+    }
+
+    static void RemovePlacedBoard()
+    {
+        var board = GameObject.Find("A13_木板");
+        if (board != null)
+            Object.DestroyImmediate(board);
+        var label = GameObject.Find("标_标_木板");
+        if (label != null)
+            Object.DestroyImmediate(label);
     }
 
     static void Wire(string objectName, System.Type behaviour, bool ensureCollider)
@@ -145,7 +164,11 @@ static class WireR01Interactions
         if (ensureCollider && target.GetComponent<Collider>() == null)
         {
             var box = target.AddComponent<BoxCollider>();
-            box.size = new Vector3(4f, 4f, 2f);
+            Vector3 scale = target.transform.lossyScale;
+            box.size = new Vector3(
+                0.72f / Mathf.Max(0.01f, Mathf.Abs(scale.x)),
+                0.5f / Mathf.Max(0.01f, Mathf.Abs(scale.y)),
+                0.72f / Mathf.Max(0.01f, Mathf.Abs(scale.z)));
         }
     }
 

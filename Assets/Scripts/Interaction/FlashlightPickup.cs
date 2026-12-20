@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 public class FlashlightPickup : MonoBehaviour, IInteractable
 {
-    public string Prompt => "E 拾取手电筒";
+    public string Prompt => "E";
     public bool CanInteract => true;
 
     public void Interact(PlayerInteractor interactor)
@@ -17,9 +17,8 @@ public class FlashlightPickup : MonoBehaviour, IInteractable
         if (equipment != null)
             equipment.UnlockFlashlight();
 
-        var panel = FindFirstObjectByType<InspectPanelUI>();
-        panel?.Show("手电筒", "视野亮了一些。按 F 开关手电。");
         R01Objectives.Notify(R01TaskId.Flashlight);
+        StoryCamera.Instance?.Focus(transform.position, 0.9f);
         gameObject.SetActive(false);
     }
 }

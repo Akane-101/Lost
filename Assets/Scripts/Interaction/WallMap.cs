@@ -5,12 +5,12 @@ using UnityEngine;
 /// </summary>
 public class WallMap : MonoBehaviour, IInteractable
 {
-    public string Prompt => "E 查看墙面地图";
+    public string Prompt => "E";
     public bool CanInteract => true;
 
     [TextArea(4, 8)]
     public string mapText =
-        "当前位置：R01 休眠舱。\n南门通往 R02 中央生活区。\n逃生舱在最深处的 R07，方向是穿过 R02 再向南。";
+        "当前位置在北侧舱室。\n南边接着更大的生活区。\n图的尽头有逃生舱的记号。";
 
     public void Interact(PlayerInteractor interactor)
     {

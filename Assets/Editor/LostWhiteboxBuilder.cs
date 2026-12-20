@@ -207,7 +207,10 @@ public static class LostWhiteboxBuilder
         Box(room, "路障_横", new Vector3(10.575f, 0.62f, 10.75f), new Vector3(14.25f, 1.24f, 0.42f), barricadeMat, true);
         Box(room, "路障_纵", new Vector3(3.66f, 0.62f, 12.15f), new Vector3(0.42f, 1.24f, 2.8f), barricadeMat, true);
         Box(room, "路障_窄", new Vector3(0.85f, 0.62f, 12.35f), new Vector3(1.1f, 1.24f, 0.45f), barricadeMat, true);
-        Box(room, "T2_推箱落点", new Vector3(8.2f, 0.04f, 14.45f), new Vector3(2.1f, 0.05f, 1.8f), plateMat, false);
+        var pad = Box(room, "T2_推箱落点", new Vector3(8.2f, 0.04f, 14.45f), new Vector3(2.1f, 0.05f, 1.8f), plateMat, false);
+        var padRenderer = pad.GetComponent<MeshRenderer>();
+        if (padRenderer != null)
+            padRenderer.enabled = true;
 
         Box(room, "A11_低矮检修通道_梁", new Vector3(14.6f, 2.1f, 5.2f), new Vector3(5.4f, 1.8f, 0.28f), crawlMat, true);
         Box(room, "A11_左侧柱", new Vector3(11.9f, 1.5f, 5.2f), new Vector3(0.18f, 3f, 0.28f), structureMat, true);
@@ -215,10 +218,6 @@ public static class LostWhiteboxBuilder
 
         Box(room, "S_出生点", new Vector3(4.8f, 0.03f, 4.2f), new Vector3(0.7f, 0.05f, 0.7f), markerMat, false);
         Label(room, "标_S", "S 出生点", new Vector3(4.8f, 0.08f, 4.75f), 0.16f, new Color(0.5f, 1f, 0.6f), true);
-        Label(room, "标_T1", "T1 净高 1.2m\nCtrl 蹲伏", new Vector3(14.6f, 0.08f, 5.85f), 0.16f, new Color(1f, 0.55f, 0.45f), true);
-        Label(room, "标_T2", "黄箱绕开路障\n推到南门绿标", new Vector3(5.6f, 1.25f, 8.6f), 0.14f, DoorLocked, false);
-        Label(room, "标_T2b", "推到这里\n门会打开", new Vector3(8.2f, 0.12f, 14.45f), 0.16f, new Color(0.25f, 0.85f, 0.42f), true);
-        Label(room, "标_T3", "T3 拾取手电筒", new Vector3(14.8f, 1.3f, 2.4f), 0.13f, DoorWindow, false);
         Label(room, "标_A10", "A10 藏身柜", new Vector3(12.2f, 2.15f, 8.0f), 0.13f, Color.white, false);
 
         wallMat = savedWall;

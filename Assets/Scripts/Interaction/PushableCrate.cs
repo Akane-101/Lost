@@ -10,8 +10,8 @@ public class PushableCrate : MonoBehaviour, IInteractable
 {
     public static PushableCrate Active { get; private set; }
 
-    [SerializeField] string pushPrompt = "按 E 推动";
-    [SerializeField] string stopPrompt = "按 E 停止推动";
+    [SerializeField] string pushPrompt = "E";
+    [SerializeField] string stopPrompt = "E";
     [Tooltip("相对玩家的跟随位置。X 右，Z 前。Y 不使用，箱子保持当前高度。")]
     [SerializeField] Vector3 followLocalOffset = new Vector3(0f, 0f, 1.3f);
     [Tooltip("箱子追向跟随位置的最快速度，单位米/秒。默认 6，等于玩家冲刺速度。")]
@@ -197,6 +197,8 @@ public class PushableCrate : MonoBehaviour, IInteractable
         if (other == null || other == box || other.transform.IsChildOf(transform))
             return false;
         if (player != null && (other.transform == player || other.transform.IsChildOf(player)))
+            return false;
+        if (other.GetComponent<PressurePlate>() != null)
             return false;
         return true;
     }

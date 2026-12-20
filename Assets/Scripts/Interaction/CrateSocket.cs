@@ -1,23 +1,42 @@
 using UnityEngine;
 
 /// <summary>
-/// 黄色储物箱中心进入这块标记后，休眠舱门自己滑开。
+/// 黄色储物箱压上压力板后，板先沉下去，再让休眠舱门滑开。
 /// </summary>
 public class CrateSocket : MonoBehaviour
 {
     public string crateName = "A9_可推储物箱";
     public string doorName = "门_D1";
     [Tooltip("箱子中心离标记中心小于这个距离（米）就算到位。")]
-    public float radius = 1.05f;
+    public float radius = 1.35f;
 
     Transform crate;
     DormantDoor door;
+    PressurePlate plate;
     bool done;
+    float openAt = -1f;
+
+    void Awake()
+    {
+        plate = GetComponent<PressurePlate>();
+        if (plate == null)
+            plate = gameObject.AddComponent<PressurePlate>();
+    }
 
     void Update()
     {
         if (done)
+        {
+            if (openAt > 0f && Time.time >= openAt)
+            {
+                openAt = -1f;
+                door?.OpenFromCrate();
+                var doorObject = GameObject.Find(doorName);
+                StoryCamera.Instance?.Focus(doorObject != null ? doorObject.transform : transform, 1.2f);
+            }
             return;
+        }
+
         if (crate == null)
         {
             var found = GameObject.Find(crateName);
@@ -42,6 +61,8 @@ public class CrateSocket : MonoBehaviour
 
         done = true;
         R01Objectives.Notify(R01TaskId.Crate);
-        door.OpenFromCrate();
+        plate?.Press();
+        StoryCamera.Instance?.Focus(transform, 0.8f);
+        openAt = Time.time + 1.15f;
     }
 }

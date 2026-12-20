@@ -33,6 +33,7 @@ public class R01Objectives : MonoBehaviour
     public event Action Changed;
 
     readonly bool[] done = new bool[8];
+    bool doorChecked;
 
     public string CurrentText
     {
@@ -43,6 +44,61 @@ public class R01Objectives : MonoBehaviour
                 return finishedText;
             return steps[index].text;
         }
+    }
+
+    public string CollapsedText => LatestLine;
+
+    public string LogText
+    {
+        get
+        {
+            var lines = new System.Collections.Generic.List<string>(4);
+            lines.Add("舱里很暗。");
+            lines.Add(DoorLine);
+            if (IsDone(R01TaskId.Terminal))
+                lines.Add("终端还亮着。主逃生系统已锁定。");
+            if (IsDone(R01TaskId.Map))
+                lines.Add("墙上的图标着南边。");
+            return string.Join("\n", lines);
+        }
+    }
+
+    string LatestLine
+    {
+        get
+        {
+            if (IsDone(R01TaskId.Door))
+                return "舱门开了。";
+            if (doorChecked)
+                return "舱门卡住了。";
+            return "舱里很暗。";
+        }
+    }
+
+    string DoorLine
+    {
+        get
+        {
+            if (IsDone(R01TaskId.Door))
+                return "舱门开了。";
+            if (doorChecked)
+                return "舱门卡住了。";
+            return "舱门关着。";
+        }
+    }
+
+    public bool IsDone(R01TaskId id)
+    {
+        int index = (int)id;
+        return index >= 0 && index < done.Length && done[index];
+    }
+
+    public void MarkDoorChecked()
+    {
+        if (doorChecked || IsDone(R01TaskId.Door))
+            return;
+        doorChecked = true;
+        Changed?.Invoke();
     }
 
     public GameObject CurrentTarget

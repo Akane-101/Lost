@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 public class DormantTerminal : MonoBehaviour, IInteractable
 {
-    public string Prompt => "E 调查休眠终端";
+    public string Prompt => "E";
     public bool CanInteract => true;
 
     [TextArea(4, 8)]

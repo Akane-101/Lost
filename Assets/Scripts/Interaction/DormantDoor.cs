@@ -21,8 +21,8 @@ public class DormantDoor : MonoBehaviour, IInteractable
             if (open || moving)
                 return "";
             if (waitsForCrate && !released)
-                return "门卡住了，把储物箱推到绿色标记";
-            return "E 打开休眠舱门";
+                return "未解锁";
+            return "E";
         }
     }
 
@@ -31,7 +31,10 @@ public class DormantDoor : MonoBehaviour, IInteractable
     public void Interact(PlayerInteractor interactor)
     {
         if (waitsForCrate && !released)
+        {
+            R01Objectives.Instance?.MarkDoorChecked();
             return;
+        }
         BeginOpen();
     }
 

@@ -34,6 +34,14 @@ public class PlayerInteractor : MonoBehaviour
         if (view == null && Camera.main != null)
             view = Camera.main.transform;
 
+        if (StoryCamera.Instance != null && StoryCamera.Instance.IsPlaying)
+        {
+            Current = null;
+            CancelHold();
+            prompt?.Hide();
+            return;
+        }
+
         if (panel != null && panel.IsOpen)
         {
             Current = null;

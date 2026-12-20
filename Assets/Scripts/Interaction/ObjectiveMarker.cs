@@ -64,10 +64,8 @@ public class ObjectiveMarker : MonoBehaviour
 
     void Sync()
     {
-        var main = objectives != null ? objectives.CurrentTarget : null;
-        var extra = passage != null && passage.ShowInObjectives ? passage.PassageTarget : null;
-        if (extra == main)
-            extra = null;
+        GameObject main = null;
+        GameObject extra = null;
         if (main == markedMain && extra == markedPassage)
             return;
         Clear();

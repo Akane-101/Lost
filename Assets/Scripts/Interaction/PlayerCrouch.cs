@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-100)]
 public class PlayerCrouch : MonoBehaviour
 {
-    public float crouchHeight = 1f;
+    public float crouchHeight = 0.95f;
     public float crouchSpeed = 1.5f;
     public float resizeSpeed = 8f;
 

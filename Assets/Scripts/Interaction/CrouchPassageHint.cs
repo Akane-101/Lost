@@ -39,8 +39,6 @@ public class CrouchPassageHint : MonoBehaviour
     public GameObject PassageTarget => passageTarget;
 
     CrouchPassageHintUI ui;
-    bool consumed;
-    bool displayedThisVisit;
 
     void Start()
     {
@@ -56,89 +54,7 @@ public class CrouchPassageHint : MonoBehaviour
     {
         ShowInObjectives = false;
         ObjectiveLine = "";
-        if (ui == null)
-            return;
-        bool inside = IsInside();
-        if (!inside)
-        {
-            if (oncePerSession && displayedThisVisit)
-                consumed = true;
-            displayedThisVisit = false;
-            ui.Hide();
-            return;
-        }
-        if (consumed)
-        {
-            ui.Hide();
-            return;
-        }
-        if (IsCrouching())
-        {
-            if (whileCrouching == WhileCrouching.Hide)
-            {
-                ui.Hide();
-                return;
-            }
-            ShowLesson(crouchedText, crouchedText);
-            return;
-        }
-        string key = KeyLabel();
-        ShowLesson(template.Replace("{key}", key), taskLine.Replace("{key}", key));
-    }
-
-    void ShowLesson(string banner, string objective)
-    {
-        ui.Show(banner);
-        displayedThisVisit = true;
-        ShowInObjectives = true;
-        ObjectiveLine = objective;
-    }
-
-    bool IsInside()
-    {
-        var box = GetComponent<BoxCollider>();
-        var player = FindFirstObjectByType<StarterAssets.FirstPersonController>();
-        if (box == null || player == null)
-            return false;
-        return box.bounds.Contains(player.transform.position);
-    }
-
-    bool IsCrouching()
-    {
-#if ENABLE_INPUT_SYSTEM
-        var input = FindFirstObjectByType<UnityEngine.InputSystem.PlayerInput>();
-        var crouch = input != null && input.actions != null ? input.actions.FindAction("Crouch", false) : null;
-        if (crouch != null && crouch.IsPressed())
-            return true;
-#endif
-        var player = FindFirstObjectByType<StarterAssets.FirstPersonController>();
-        if (player == null)
-            return false;
-        var body = player.GetComponent<CharacterController>();
-        return body != null && body.height <= crouchHeight;
-    }
-
-    string KeyLabel()
-    {
-#if ENABLE_INPUT_SYSTEM
-        var input = FindFirstObjectByType<UnityEngine.InputSystem.PlayerInput>();
-        var crouch = input != null && input.actions != null ? input.actions.FindAction("Crouch", false) : null;
-        if (crouch != null)
-        {
-            string display = crouch.GetBindingDisplayString();
-            if (!string.IsNullOrEmpty(display))
-                return display;
-        }
-        if (Keyboard.current != null)
-        {
-            var control = Keyboard.current[fallbackKey];
-            if (control != null && !string.IsNullOrEmpty(control.displayName))
-                return control.displayName;
-        }
-        return fallbackKey.ToString();
-#else
-        return "Ctrl";
-#endif
+        ui?.Hide();
     }
 
     void OnDisable()
