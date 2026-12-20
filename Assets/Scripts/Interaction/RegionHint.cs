@@ -39,6 +39,8 @@ public class RegionHint : MonoBehaviour
         if (other.GetComponentInParent<FirstPersonController>() == null)
             return;
         shown = true;
+        if (gameObject.name == "区域提示_R02")
+            R01Objectives.Instance?.EnterR02();
         if (label != null)
             label.text = line;
         if (group != null)

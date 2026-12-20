@@ -15,7 +15,7 @@ public class WallMap : MonoBehaviour, IInteractable
     public void Interact(PlayerInteractor interactor)
     {
         var panel = FindFirstObjectByType<InspectPanelUI>();
-        panel?.Show("墙面飞船示意图", mapText);
+        panel?.Show("墙面飞船示意图", mapText + "\n\n南门 D1 → 中央生活区。转身找到黄色储物箱，将它推上门旁的绿色压力板。");
         R01Objectives.Notify(R01TaskId.Map);
     }
 }

@@ -39,26 +39,42 @@ public class CrouchPassageHint : MonoBehaviour
     public GameObject PassageTarget => passageTarget;
 
     CrouchPassageHintUI ui;
+    CharacterController player;
+    BoxCollider zone;
+    bool passed;
 
     void Start()
     {
         ui = FindFirstObjectByType<CrouchPassageHintUI>();
         if (passageTarget == null)
             passageTarget = GameObject.Find("A11_低矮检修通道_梁");
-        var box = GetComponent<BoxCollider>();
-        if (box != null)
-            box.isTrigger = true;
+        zone = GetComponent<BoxCollider>();
+        if (zone != null) zone.isTrigger = true;
+        var crouch = FindFirstObjectByType<PlayerCrouch>();
+        if (crouch != null) player = crouch.GetComponent<CharacterController>();
     }
 
     void Update()
     {
-        ShowInObjectives = false;
-        ObjectiveLine = "";
-        ui?.Hide();
+        if (player == null || zone == null || passed) return;
+        bool inside = zone.bounds.Intersects(player.bounds);
+        bool low = player.height <= crouchHeight;
+        float z = transform.InverseTransformPoint(player.transform.position).z;
+        if (inside && low && z > 0.15f && oncePerSession) passed = true;
+        ShowInObjectives = inside && !passed && z < 0.45f;
+        if (!ShowInObjectives || (low && whileCrouching == WhileCrouching.Hide))
+        {
+            ObjectiveLine = "";
+            ui?.Hide();
+            return;
+        }
+        ObjectiveLine = low ? crouchedText : taskLine.Replace("{key}", "Ctrl");
+        ui?.Show(low ? crouchedText : template.Replace("{key}", "Ctrl"));
     }
 
     void OnDisable()
     {
+        ShowInObjectives = false;
         ui?.Hide();
     }
 }

@@ -140,20 +140,20 @@ static class R01MeetingLayout
     {
         Shrink("A7_设备柜", new Vector3(1.05f, 0.85f, 0.9f), new Vector3(8.7f, 0.42f, 7.4f), Quaternion.Euler(0f, 18f, 0f));
         Shrink("A8_设备柜", new Vector3(0.95f, 0.7f, 1.15f), new Vector3(12.1f, 0.35f, 2.1f), Quaternion.Euler(0f, -24f, 8f));
-        Shrink("A10_藏身柜", new Vector3(1.15f, 0.95f, 0.85f), new Vector3(12.4f, 0.48f, 9.1f), Quaternion.Euler(0f, 32f, 0f));
-        Shrink("A12_破损隔板", new Vector3(1.35f, 0.7f, 0.55f), new Vector3(7.4f, 0.35f, 4.8f), Quaternion.Euler(0f, -16f, 12f));
+        Shrink("A10_藏身柜", new Vector3(1.15f, 0.95f, 0.85f), new Vector3(11.5f, 0.48f, 7.3f), Quaternion.Euler(0f, 32f, 0f));
+        Shrink("A12_破损隔板", new Vector3(1.35f, 0.7f, 0.55f), new Vector3(7.4f, 0.35f, 5.9f), Quaternion.Euler(0f, -16f, 12f));
 
         var table = GameObject.Find("A4_工具桌");
         if (table != null)
         {
-            table.transform.localPosition = new Vector3(15.05f, 0.34f, 2.15f);
-            table.transform.localRotation = Quaternion.Euler(0f, -28f, 6f);
+            table.transform.localPosition = new Vector3(10f, 0.375f, 3.1f);
+            table.transform.localRotation = Quaternion.identity;
         }
 
         var crate = GameObject.Find("A9_可推储物箱");
         if (crate != null)
         {
-            crate.transform.localPosition = new Vector3(4.35f, 0.55f, 9.35f);
+            crate.transform.localPosition = new Vector3(12f, 0.55f, 10.8f);
             crate.transform.localRotation = Quaternion.Euler(0f, 22f, 0f);
         }
     }
@@ -173,7 +173,7 @@ static class R01MeetingLayout
         var across = GameObject.Find("路障_横");
         if (across != null)
         {
-            across.transform.localPosition = new Vector3(11.6f, 0.36f, 11.15f);
+            across.transform.localPosition = new Vector3(4.3f, 0.36f, 10f);
             across.transform.localRotation = Quaternion.Euler(0f, 23f, 4f);
             across.transform.localScale = new Vector3(2.3f, 0.68f, 0.72f);
         }
@@ -200,7 +200,7 @@ static class R01MeetingLayout
         var flashlight = GameObject.Find("A4_手电筒");
         if (flashlight != null)
         {
-            flashlight.transform.localPosition = new Vector3(16.35f, 0.16f, 1.15f);
+            flashlight.transform.localPosition = new Vector3(9f, 0.82f, 3.4f);
             flashlight.transform.localRotation = Quaternion.Euler(0f, 40f, 90f);
             var flashCollider = flashlight.GetComponent<BoxCollider>();
             if (flashCollider != null)
@@ -224,11 +224,11 @@ static class R01MeetingLayout
         if (wood.GetComponent<ToppleBoard>() == null)
             wood.AddComponent<ToppleBoard>();
 
-        EnsureProp(room, "杂物_管1", PrimitiveType.Cylinder, new Vector3(6.4f, 0.18f, 3.6f), new Vector3(0.22f, 0.7f, 0.22f), StructureMaterial())
+        EnsureProp(room, "杂物_管1", PrimitiveType.Cylinder, new Vector3(5.2f, 0.18f, 1.6f), new Vector3(0.22f, 0.7f, 0.22f), StructureMaterial())
             .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
-        EnsureProp(room, "杂物_箱1", PrimitiveType.Cube, new Vector3(6.9f, 0.28f, 4.3f), new Vector3(0.7f, 0.55f, 0.55f), CoverMaterial())
+        EnsureProp(room, "杂物_箱1", PrimitiveType.Cube, new Vector3(6.9f, 0.28f, 1.6f), new Vector3(0.7f, 0.55f, 0.55f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, 27f, 0f);
-        EnsureProp(room, "杂物_箱2", PrimitiveType.Cube, new Vector3(13.6f, 0.22f, 6.4f), new Vector3(0.55f, 0.44f, 0.48f), CoverMaterial())
+        EnsureProp(room, "杂物_箱2", PrimitiveType.Cube, new Vector3(12.2f, 0.22f, 6.3f), new Vector3(0.55f, 0.44f, 0.48f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, -33f, 0f);
         EnsureProp(room, "杂物_木堆", PrimitiveType.Cube, new Vector3(2.2f, 0.2f, 8.4f), new Vector3(1.1f, 0.28f, 0.7f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, 14f, 0f);
@@ -236,7 +236,7 @@ static class R01MeetingLayout
             .transform.localRotation = Quaternion.Euler(12f, 40f, 90f);
         EnsureProp(room, "杂物_箱3", PrimitiveType.Cube, new Vector3(7.3f, 0.26f, 11.8f), new Vector3(0.82f, 0.5f, 0.64f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, -19f, 0f);
-        EnsureProp(room, "杂物_箱4", PrimitiveType.Cube, new Vector3(13.1f, 0.24f, 12.9f), new Vector3(0.7f, 0.46f, 0.58f), CoverMaterial())
+        EnsureProp(room, "杂物_箱4", PrimitiveType.Cube, new Vector3(16.8f, 0.24f, 12.9f), new Vector3(0.7f, 0.46f, 0.58f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, 31f, 5f);
         EnsureProp(room, "杂物_木堆2", PrimitiveType.Cube, new Vector3(3.6f, 0.18f, 13.4f), new Vector3(1.2f, 0.26f, 0.62f), CoverMaterial())
             .transform.localRotation = Quaternion.Euler(0f, -21f, 0f);
@@ -274,11 +274,11 @@ static class R01MeetingLayout
         if (renderer != null)
             renderer.enabled = true;
         pad.transform.localScale = new Vector3(2.1f, 0.08f, 1.8f);
-        pad.transform.localPosition = new Vector3(8.2f, 0.05f, 14.45f);
+        pad.transform.localPosition = new Vector3(10.9f, 0.05f, 14.3f);
         var socket = pad.GetComponent<CrateSocket>();
         if (socket == null)
             socket = pad.AddComponent<CrateSocket>();
-        socket.radius = 1.35f;
+        socket.radius = 0.95f;
         if (pad.GetComponent<PressurePlate>() == null)
             pad.AddComponent<PressurePlate>();
         var collider = pad.GetComponent<BoxCollider>();

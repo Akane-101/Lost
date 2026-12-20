@@ -15,7 +15,7 @@ public class DormantTerminal : MonoBehaviour, IInteractable
     public void Interact(PlayerInteractor interactor)
     {
         var panel = FindFirstObjectByType<InspectPanelUI>();
-        panel?.Show("休眠终端", logText);
+        panel?.Show("休眠终端", logText + "\n\n应急通行：请查阅东墙示意图，确认通往生活区的备用出口。");
         R01Objectives.Notify(R01TaskId.Terminal);
     }
 }

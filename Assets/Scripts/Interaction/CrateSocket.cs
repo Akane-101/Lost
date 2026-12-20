@@ -60,6 +60,8 @@ public class CrateSocket : MonoBehaviour
             return;
 
         done = true;
+        var push = crate.GetComponent<PushableCrate>();
+        if (push != null && push.IsPushing) push.StopPush();
         R01Objectives.Notify(R01TaskId.Crate);
         plate?.Press();
         StoryCamera.Instance?.Focus(transform, 0.8f);

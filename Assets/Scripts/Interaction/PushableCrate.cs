@@ -76,7 +76,7 @@ public class PushableCrate : MonoBehaviour, IInteractable
         SetPlayerCollision(false);
     }
 
-    void StopPush()
+    public void StopPush()
     {
         IsPushing = false;
         if (Active == this)

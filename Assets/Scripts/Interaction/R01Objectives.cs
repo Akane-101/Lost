@@ -18,12 +18,13 @@ public class R01Objectives : MonoBehaviour
         public GameObject target;
     }
 
-    public Step[] steps =
+    public Step[] steps = DefaultSteps();
+    static Step[] DefaultSteps() => new Step[]
     {
-        new Step { id = R01TaskId.Flashlight, text = "休眠舱很暗。到东侧桌子上找到手电筒。" },
-        new Step { id = R01TaskId.Terminal, text = "调查休眠终端。" },
-        new Step { id = R01TaskId.Map, text = "查看墙面飞船地图。" },
-        new Step { id = R01TaskId.Crate, text = "把黄色储物箱绕过路障，推到南门前的绿色标记上。" },
+        new Step { id = R01TaskId.Flashlight, text = "靠近发光的桌沿，按 E 拾取手电" },
+        new Step { id = R01TaskId.Terminal, text = "F 开关手电，穿过低梁调查休眠终端" },
+        new Step { id = R01TaskId.Map, text = "查看东墙地图，寻找备用出口" },
+        new Step { id = R01TaskId.Crate, text = "按 E 推动黄箱，压住南门旁的绿板" },
         new Step { id = R01TaskId.Door, text = "休眠舱门正在打开，前往 R02。" }
     };
 
@@ -46,32 +47,25 @@ public class R01Objectives : MonoBehaviour
         }
     }
 
-    public string CollapsedText => LatestLine;
+    public bool Arrived { get; private set; }
+    public void EnterR02()
+    {
+        Arrived = true;
+        Changed?.Invoke();
+    }
 
     public string LogText
     {
         get
         {
             var lines = new System.Collections.Generic.List<string>(4);
-            lines.Add("舱里很暗。");
+            lines.Add(IsDone(R01TaskId.Flashlight) ? "已取得手电。F 开关照明。" : "舱里很暗。");
             lines.Add(DoorLine);
             if (IsDone(R01TaskId.Terminal))
                 lines.Add("终端还亮着。主逃生系统已锁定。");
             if (IsDone(R01TaskId.Map))
-                lines.Add("墙上的图标着南边。");
+                lines.Add("南门通往生活区。黄箱可压下绿板。");
             return string.Join("\n", lines);
-        }
-    }
-
-    string LatestLine
-    {
-        get
-        {
-            if (IsDone(R01TaskId.Door))
-                return "舱门开了。";
-            if (doorChecked)
-                return "舱门卡住了。";
-            return "舱里很暗。";
         }
     }
 
@@ -81,8 +75,8 @@ public class R01Objectives : MonoBehaviour
         {
             if (IsDone(R01TaskId.Door))
                 return "舱门开了。";
-            if (doorChecked)
-                return "舱门卡住了。";
+            if (IsDone(R01TaskId.Crate)) return "压力板已触发。";
+            if (doorChecked) return "南门锁定。用黄箱压住绿板。";
             return "舱门关着。";
         }
     }
@@ -101,6 +95,7 @@ public class R01Objectives : MonoBehaviour
         Changed?.Invoke();
     }
 
+    GameObject yellowCrate;
     public GameObject CurrentTarget
     {
         get
@@ -108,6 +103,9 @@ public class R01Objectives : MonoBehaviour
             int index = CurrentIndex;
             if (index < 0)
                 return null;
+            if (steps[index].id == R01TaskId.Crate && yellowCrate != null &&
+                (PushableCrate.Active == null || PushableCrate.Active.gameObject != yellowCrate))
+                return yellowCrate;
             var target = steps[index].target;
             return target != null && target.activeInHierarchy ? target : null;
         }
@@ -117,6 +115,9 @@ public class R01Objectives : MonoBehaviour
     {
         get
         {
+            if (Arrived || IsDone(R01TaskId.Door)) return -1;
+            // 提前解开机关时不补做调查，也不伪造已读记录。
+            if (IsDone(R01TaskId.Crate)) return Array.FindIndex(steps, s => s.id == R01TaskId.Door);
             for (int i = 0; i < steps.Length; i++)
             {
                 if (!done[(int)steps[i].id])
@@ -129,6 +130,7 @@ public class R01Objectives : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        yellowCrate = GameObject.Find("A9_可推储物箱");
         if (!Has(R01TaskId.Crate))
             UseDefaultSteps();
         else
@@ -137,14 +139,7 @@ public class R01Objectives : MonoBehaviour
 
     public void UseDefaultSteps()
     {
-        steps = new[]
-        {
-            new Step { id = R01TaskId.Flashlight, text = "休眠舱很暗。到东侧桌子上找到手电筒。" },
-            new Step { id = R01TaskId.Terminal, text = "调查休眠终端。" },
-            new Step { id = R01TaskId.Map, text = "查看墙面飞船地图。" },
-            new Step { id = R01TaskId.Crate, text = "把黄色储物箱绕过路障，推到南门前的绿色标记上。" },
-            new Step { id = R01TaskId.Door, text = "休眠舱门正在打开，前往 R02。" }
-        };
+        steps = DefaultSteps();
         ResolveTargets();
     }
 

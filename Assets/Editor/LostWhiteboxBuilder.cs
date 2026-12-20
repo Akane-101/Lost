@@ -153,6 +153,7 @@ public static class LostWhiteboxBuilder
                 camera.transform.position = O01 + new Vector3(4.8f, 1.6f, 4.2f);
 
             WireR01Interactions.Ensure();
+            R01MeetingLayout.Apply();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             File.WriteAllText(TutorialMarkerPath, "18x16");
@@ -190,17 +191,17 @@ public static class LostWhiteboxBuilder
         Props(room, new[]
         {
             B("A1_休眠床A_出生点", 2.8f, 0.33f, 2.0f, 2.4f, 0.65f, 1.7f, MatId.Bed),
-            B("A2_休眠床B", 7.6f, 0.33f, 2.2f, 2.4f, 0.65f, 1.7f, MatId.Bed),
+            B("A2_休眠床B", 15.26f, 0.33f, 14.79f, 2.4f, 0.65f, 1.7f, MatId.Bed),
             B("A3_休眠床C", 2.7f, 0.33f, 6.3f, 2.4f, 0.65f, 1.7f, MatId.Bed),
             B("A7_设备柜", 9.4f, 0.9f, 6.6f, 1.4f, 1.8f, 1.4f, MatId.Cover),
             B("A8_设备柜", 11.4f, 0.9f, 3.4f, 1.2f, 1.8f, 1.4f, MatId.Cover),
             B("A12_破损隔板", 8.2f, 0.75f, 4.4f, 1.6f, 1.5f, 1.2f, MatId.Cover),
             B("A10_藏身柜", 12.2f, 1.0f, 8.0f, 1.5f, 2.0f, 1.5f, MatId.Cover),
             B("A4_工具桌", 14.8f, 0.38f, 2.4f, 2.6f, 0.75f, 1.1f, MatId.Interact),
-            B("A5_休眠终端", 15.6f, 0.65f, 8.0f, 1.8f, 1.3f, 1.4f, MatId.Terminal),
+            B("A5_休眠终端", 13.7f, 0.65f, 8.0f, 1.8f, 1.3f, 1.4f, MatId.Terminal),
             B("A9_可推储物箱", 5.6f, 0.55f, 8.6f, 1.5f, 1.1f, 1.2f, MatId.Push),
         });
-        Box(room, "A6_墙面飞船示意图", new Vector3(17.62f, 1.55f, 7.5f), new Vector3(0.12f, 1.25f, 1.6f), interactMat, true);
+        Box(room, "A6_墙面飞船示意图", new Vector3(17.62f, 1.4f, 10.5f), new Vector3(0.12f, 1.25f, 1.6f), interactMat, true);
         Box(room, "A4_手电筒", new Vector3(14.2f, 0.86f, 2.4f), new Vector3(0.12f, 0.12f, 0.38f), pushMat, false);
 
         // 横墙只在西侧留口，纵墙再把回路挡到南边，西侧还有一块窄路障。

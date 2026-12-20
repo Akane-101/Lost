@@ -87,7 +87,9 @@ public class ObjectivePromptUI : MonoBehaviour
             expandedBody.text = logText;
         }
         if (collapsedLabel != null)
-            collapsedLabel.text = "记录";
+            collapsedLabel.text = objectives != null && !objectives.Arrived ? objectives.CurrentText + "    [N] 记录" : "[N] 记录";
+        if (collapsed != null)
+            collapsed.GetComponent<RectTransform>().sizeDelta = new Vector2(objectives != null && !objectives.Arrived ? 352f : 80f, 30f);
     }
 
     void Build()
