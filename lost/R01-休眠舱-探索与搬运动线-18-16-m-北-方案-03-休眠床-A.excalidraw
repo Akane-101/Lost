@@ -1,0 +1,575 @@
+{
+  "appState": {
+    "gridSize": null,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "elements": [
+    {
+      "fontSize": 34,
+      "id": "title",
+      "text": "R01   /   休眠舱     探索与搬运动线",
+      "type": "text",
+      "x": 40,
+      "y": 30
+    },
+    {
+      "fontSize": 18,
+      "id": "n",
+      "text": "18 × 16 m     北 ↑     方案 03",
+      "type": "text",
+      "x": 607,
+      "y": 46
+    },
+    {
+      "backgroundColor": "#f6f9fc",
+      "height": 720,
+      "id": "room",
+      "roughness": 0,
+      "strokeWidth": 4,
+      "type": "rectangle",
+      "width": 810,
+      "x": 40,
+      "y": 100
+    },
+    {
+      "backgroundColor": "#fff3bf",
+      "height": 135,
+      "id": "lane",
+      "opacity": 55,
+      "strokeColor": "transparent",
+      "type": "rectangle",
+      "width": 582,
+      "x": 49,
+      "y": 640
+    },
+    {
+      "backgroundColor": "#dbe4ee",
+      "height": 75,
+      "id": "bed",
+      "label": {
+        "fontSize": 19,
+        "text": "休眠床 A"
+      },
+      "type": "rectangle",
+      "width": 128,
+      "x": 95,
+      "y": 151
+    },
+    {
+      "backgroundColor": "#ced7df",
+      "height": 122,
+      "id": "cab",
+      "label": {
+        "fontSize": 18,
+        "text": "高柜组\n遮挡视线"
+      },
+      "type": "rectangle",
+      "width": 123,
+      "x": 336,
+      "y": 205
+    },
+    {
+      "backgroundColor": "#ced7df",
+      "height": 104,
+      "id": "cab2",
+      "type": "rectangle",
+      "width": 54,
+      "x": 525,
+      "y": 102
+    },
+    {
+      "backgroundColor": "#334155",
+      "height": 12,
+      "id": "wall",
+      "roughness": 0,
+      "type": "rectangle",
+      "width": 612,
+      "x": 40,
+      "y": 328
+    },
+    {
+      "backgroundColor": "#334155",
+      "height": 12,
+      "id": "wall2",
+      "roughness": 0,
+      "type": "rectangle",
+      "width": 108,
+      "x": 742,
+      "y": 328
+    },
+    {
+      "fontSize": 20,
+      "id": "spawn",
+      "text": "01  苏醒",
+      "type": "text",
+      "x": 166,
+      "y": 273
+    },
+    {
+      "backgroundColor": "#2563eb",
+      "height": 20,
+      "id": "s",
+      "type": "ellipse",
+      "width": 20,
+      "x": 246,
+      "y": 279
+    },
+    {
+      "height": 125,
+      "id": "go",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          23,
+          -125
+        ],
+        [
+          224,
+          -125
+        ],
+        [
+          224,
+          -35
+        ],
+        [
+          343,
+          -35
+        ],
+        [
+          389,
+          -65
+        ]
+      ],
+      "strokeColor": "#2563eb",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 389,
+      "x": 268,
+      "y": 283
+    },
+    {
+      "backgroundColor": "#a5d8ff",
+      "height": 60,
+      "id": "desk",
+      "label": {
+        "fontSize": 19,
+        "text": "02  手电桌"
+      },
+      "type": "rectangle",
+      "width": 133,
+      "x": 644,
+      "y": 165
+    },
+    {
+      "backgroundColor": "#f59e0b",
+      "height": 15,
+      "id": "board",
+      "type": "rectangle",
+      "width": 90,
+      "x": 652,
+      "y": 281
+    },
+    {
+      "fontSize": 18,
+      "id": "boardt",
+      "text": "03  推木板",
+      "type": "text",
+      "x": 534,
+      "y": 275
+    },
+    {
+      "fontSize": 18,
+      "id": "crawl",
+      "text": "蹲过低梁",
+      "type": "text",
+      "x": 749,
+      "y": 298
+    },
+    {
+      "height": 181,
+      "id": "down",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          181
+        ]
+      ],
+      "strokeColor": "#2563eb",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 0,
+      "x": 697,
+      "y": 231
+    },
+    {
+      "backgroundColor": "#a5d8ff",
+      "height": 62,
+      "id": "term",
+      "label": {
+        "fontSize": 20,
+        "text": "04  终端"
+      },
+      "type": "rectangle",
+      "width": 129,
+      "x": 592,
+      "y": 425
+    },
+    {
+      "backgroundColor": "#ced7df",
+      "height": 203,
+      "id": "isle",
+      "label": {
+        "fontSize": 20,
+        "text": "高柜背板\n＋\n废料堆\n不可翻越"
+      },
+      "type": "rectangle",
+      "width": 180,
+      "x": 355,
+      "y": 415
+    },
+    {
+      "backgroundColor": "#dbe4ee",
+      "height": 72,
+      "id": "bedc",
+      "label": {
+        "fontSize": 18,
+        "text": "休眠床 C"
+      },
+      "type": "rectangle",
+      "width": 127,
+      "x": 67,
+      "y": 412
+    },
+    {
+      "backgroundColor": "#e5dbff",
+      "height": 63,
+      "id": "sw",
+      "label": {
+        "fontSize": 20,
+        "text": "照明总闸"
+      },
+      "type": "rectangle",
+      "width": 131,
+      "x": 68,
+      "y": 531
+    },
+    {
+      "height": 110,
+      "id": "opt",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -34,
+          -40
+        ],
+        [
+          -359,
+          -40
+        ],
+        [
+          -359,
+          86
+        ],
+        [
+          -465,
+          110
+        ]
+      ],
+      "strokeColor": "#8050c6",
+      "strokeStyle": "dashed",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 465,
+      "x": 618,
+      "y": 415
+    },
+    {
+      "height": 100,
+      "id": "opt2",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          100
+        ],
+        [
+          50,
+          100
+        ]
+      ],
+      "strokeColor": "#8050c6",
+      "strokeStyle": "dashed",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 50,
+      "x": 130,
+      "y": 602
+    },
+    {
+      "height": 78,
+      "id": "mapgo",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          0
+        ],
+        [
+          63,
+          78
+        ]
+      ],
+      "strokeColor": "#2563eb",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 63,
+      "x": 727,
+      "y": 452
+    },
+    {
+      "backgroundColor": "#a5d8ff",
+      "height": 64,
+      "id": "map",
+      "label": {
+        "fontSize": 18,
+        "text": "05  东墙图"
+      },
+      "type": "rectangle",
+      "width": 130,
+      "x": 715,
+      "y": 539
+    },
+    {
+      "height": 103,
+      "id": "find",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -94,
+          0
+        ],
+        [
+          -148,
+          82
+        ],
+        [
+          -447,
+          82
+        ],
+        [
+          -480,
+          103
+        ]
+      ],
+      "strokeColor": "#2563eb",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 480,
+      "x": 708,
+      "y": 566
+    },
+    {
+      "backgroundColor": "#fbbf24",
+      "height": 62,
+      "id": "box",
+      "label": {
+        "fontSize": 18,
+        "text": "黄箱"
+      },
+      "type": "rectangle",
+      "width": 68,
+      "x": 186,
+      "y": 675
+    },
+    {
+      "backgroundColor": "#b2f2bb",
+      "height": 81,
+      "id": "pad",
+      "label": {
+        "fontSize": 20,
+        "text": "压板"
+      },
+      "type": "rectangle",
+      "width": 95,
+      "x": 510,
+      "y": 667
+    },
+    {
+      "height": 0,
+      "id": "push",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          0
+        ]
+      ],
+      "strokeColor": "#d97706",
+      "strokeWidth": 6,
+      "type": "arrow",
+      "width": 240,
+      "x": 261,
+      "y": 708
+    },
+    {
+      "fontSize": 18,
+      "id": "pushlabel",
+      "strokeColor": "#995100",
+      "text": "06  向东直推 7.5 m",
+      "type": "text",
+      "x": 295,
+      "y": 672
+    },
+    {
+      "backgroundColor": "#dbe4ee",
+      "height": 75,
+      "id": "bedb",
+      "label": {
+        "fontSize": 18,
+        "text": "休眠床 B"
+      },
+      "type": "rectangle",
+      "width": 128,
+      "x": 664,
+      "y": 726
+    },
+    {
+      "backgroundColor": "#b2f2bb",
+      "height": 16,
+      "id": "door",
+      "strokeColor": "#15803d",
+      "type": "rectangle",
+      "width": 54,
+      "x": 382,
+      "y": 811
+    },
+    {
+      "height": 110,
+      "id": "exit",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -68,
+          46
+        ],
+        [
+          -68,
+          110
+        ]
+      ],
+      "strokeColor": "#15803d",
+      "strokeWidth": 4,
+      "type": "arrow",
+      "width": 68,
+      "x": 477,
+      "y": 729
+    },
+    {
+      "fontSize": 21,
+      "id": "end",
+      "strokeColor": "#15803d",
+      "text": "07  南门 → R02",
+      "type": "text",
+      "x": 326,
+      "y": 845
+    },
+    {
+      "fontSize": 22,
+      "id": "r1",
+      "strokeColor": "#2563eb",
+      "text": "01   /   先见光，再见物",
+      "type": "text",
+      "x": 890,
+      "y": 110
+    },
+    {
+      "fontSize": 18,
+      "id": "rt1",
+      "text": "绕过错位的柜子找桌沿微光。\n拾取只点亮手电，不亮全舱。\n木板封口，推倒后蹲行。",
+      "type": "text",
+      "x": 890,
+      "y": 157
+    },
+    {
+      "fontSize": 21,
+      "id": "r2",
+      "text": "02   /   两条路，两种收益",
+      "type": "text",
+      "x": 890,
+      "y": 293
+    },
+    {
+      "fontSize": 18,
+      "id": "rt2",
+      "strokeColor": "#2563eb",
+      "text": "蓝线   先读图，知道箱子用途。\n沿地面拖痕向西找黄箱。",
+      "type": "text",
+      "x": 890,
+      "y": 341
+    },
+    {
+      "fontSize": 18,
+      "id": "rt3",
+      "strokeColor": "#8050c6",
+      "text": "紫线   顺电缆找到总闸。\n开灯后从箱后接近，方便推箱。\n不开灯也能通关。",
+      "type": "text",
+      "x": 890,
+      "y": 425
+    },
+    {
+      "fontSize": 21,
+      "id": "r3",
+      "strokeColor": "#995100",
+      "text": "03   /   推箱不走回头路",
+      "type": "text",
+      "x": 890,
+      "y": 566
+    },
+    {
+      "fontSize": 18,
+      "id": "rt4",
+      "text": "箱西侧留站位，南廊不摆杂物。\n压板与门中心横向错开 3.3 m。\n到位自动松箱，向左转出门。",
+      "type": "text",
+      "x": 890,
+      "y": 615
+    },
+    {
+      "fontSize": 18,
+      "id": "ref",
+      "strokeColor": "#475569",
+      "text": "局部坐标  X 向东 / 纵轴向南\n黄箱  (4, 13.5)\n压板  (11.5, 13.5)",
+      "type": "text",
+      "x": 890,
+      "y": 764
+    }
+  ],
+  "files": {},
+  "source": "brainmaker",
+  "type": "excalidraw",
+  "version": 2
+}

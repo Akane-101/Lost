@@ -22,8 +22,8 @@ public class R01Objectives : MonoBehaviour
     static Step[] DefaultSteps() => new Step[]
     {
         new Step { id = R01TaskId.Flashlight, text = "靠近发光的桌沿，按 E 拾取手电" },
-        new Step { id = R01TaskId.Terminal, text = "F 开关手电，穿过低梁调查休眠终端" },
-        new Step { id = R01TaskId.Map, text = "查看东墙地图，寻找备用出口" },
+        new Step { id = R01TaskId.Terminal, text = "按 E 推倒木板，按住 Ctrl 钻过低梁，调查终端" },
+        new Step { id = R01TaskId.Map, text = "东墙查看地图，或沿电缆向西找总闸和黄箱" },
         new Step { id = R01TaskId.Crate, text = "按 E 推动黄箱，压住南门旁的绿板" },
         new Step { id = R01TaskId.Door, text = "休眠舱门正在打开，前往 R02。" }
     };
@@ -118,6 +118,8 @@ public class R01Objectives : MonoBehaviour
             if (Arrived || IsDone(R01TaskId.Door)) return -1;
             // 提前解开机关时不补做调查，也不伪造已读记录。
             if (IsDone(R01TaskId.Crate)) return Array.FindIndex(steps, s => s.id == R01TaskId.Door);
+            if (yellowCrate != null && PushableCrate.Active != null && PushableCrate.Active.gameObject == yellowCrate)
+                return Array.FindIndex(steps, s => s.id == R01TaskId.Crate);
             for (int i = 0; i < steps.Length; i++)
             {
                 if (!done[(int)steps[i].id])

@@ -29,7 +29,8 @@ static class R01MeetingLayout
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath)
             return;
-        if (File.Exists(MarkerPath) && GameObject.Find("杂物_挡手电") != null)
+        if (Object.FindFirstObjectByType<R01PowerSwitch>() != null ||
+            (File.Exists(MarkerPath) && GameObject.Find("杂物_挡手电") != null))
         {
             done = true;
             EditorApplication.update -= Run;
@@ -48,6 +49,11 @@ static class R01MeetingLayout
     [MenuItem("Tools/失联航线/按会议纪要调整第一关")]
     public static void ApplyFromMenu()
     {
+        if (Object.FindFirstObjectByType<R01PowerSwitch>() != null)
+        {
+            Debug.LogWarning("当前为 R01 分岔版，不应用旧会议布局。");
+            return;
+        }
         Apply();
         File.WriteAllText(MarkerPath, "v2");
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());

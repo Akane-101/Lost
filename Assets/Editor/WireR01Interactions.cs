@@ -26,7 +26,8 @@ static class WireR01Interactions
         var scene = SceneManager.GetActiveScene();
         if (scene.path != ScenePath)
             return;
-        if (!LostWhiteboxBuilder.TutorialLayoutReady)
+        // 新检出的项目没有 Library 标记；不要用旧模板覆盖已搭建的房间。
+        if (!LostWhiteboxBuilder.TutorialLayoutReady && Object.FindFirstObjectByType<R01PowerSwitch>() == null)
         {
             if (rebuildAttempts >= 3)
             {

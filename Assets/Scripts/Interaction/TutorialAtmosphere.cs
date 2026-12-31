@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// 只压暗 R01。人在舱里时关掉天光的环境色，并盖一层视野遮罩。
-/// 拿到手电筒后遮罩松开一圈，舱内也稍微亮一点。按 F 打开手电后再松开一些。
+/// 手电仅改变光束和遮罩；只有合上总闸才改变全舱照明。
 /// 走出休眠舱后恢复原来的光照，遮罩关掉。
 /// </summary>
 public class TutorialAtmosphere : MonoBehaviour
@@ -34,6 +34,8 @@ public class TutorialAtmosphere : MonoBehaviour
     public float litSun = 0.18f;
 
     public float blend = 4.5f;
+    public bool Powered { get; private set; }
+    public void RestorePower() => Powered = true;
 
     Light sun;
     float savedSun;
@@ -107,8 +109,9 @@ public class TutorialAtmosphere : MonoBehaviour
         float targetRadius = lamp ? litRadius : (has ? heldRadius : darkRadius);
         float targetFeather = lamp ? litFeather : (has ? heldFeather : darkFeather);
         float targetAlpha = lamp ? litAlpha : (has ? heldAlpha : darkAlpha);
-        Color targetAmbient = lamp ? litAmbient : (has ? heldAmbient : darkAmbient);
-        float targetSun = lamp ? litSun : (has ? heldSun : darkSun);
+        Color targetAmbient = Powered ? new Color(0.31f, 0.36f, 0.42f) : darkAmbient;
+        float targetSun = Powered ? savedSun * 0.55f : darkSun;
+        if (Powered) targetAlpha = 0f;
         float t = 1f - Mathf.Exp(-blend * Time.deltaTime);
         radius = Mathf.Lerp(radius, targetRadius, t);
         feather = Mathf.Lerp(feather, targetFeather, t);
